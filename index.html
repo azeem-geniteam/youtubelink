@@ -42,33 +42,33 @@
     // banner/ribbon for a few seconds, or a permanent error message on top 
     // of the canvas if type=='error'.
     function unityShowBanner(msg, type) {
-      // function updateBannerVisibility() {
-      //   warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-      // }
-      // var div = document.createElement('div');
-      // div.innerHTML = msg;
-      // warningBanner.appendChild(div);
-      // if (type == 'error') div.style = 'background: red; padding: 10px;';
-      // else {
-      //   if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-      //   setTimeout(function() {
-      //     warningBanner.removeChild(div);
-      //     updateBannerVisibility();
-      //   }, 5000);
-      // }
-      // updateBannerVisibility();
+       function updateBannerVisibility() {
+         warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+       }
+       var div = document.createElement('div');
+       div.innerHTML = msg;
+       warningBanner.appendChild(div);
+       if (type == 'error') div.style = 'background: red; padding: 10px;';
+       else {
+         if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+         setTimeout(function() {
+           warningBanner.removeChild(div);
+           updateBannerVisibility();
+         }, 5000);
+       }
+       updateBannerVisibility();
     }
 
     var buildUrl = "Build";
-    var loaderUrl = buildUrl + "/813700ccfaf64a0a3c57e3aa3166490b.loader.js";
+    var loaderUrl = buildUrl + "/a099fcfed44ce39edce6600718151622.loader.js";
     var config = {
-      dataUrl: buildUrl + "/ae45259b44f868a61ca6d3b970d60fe2.data.unityweb",
-      frameworkUrl: buildUrl + "/a4592fb765be74a100f7a5a82e3504f8.framework.js.unityweb",
-        codeUrl: buildUrl + "/103c9c0b7db240cc0e29a70496cb11e6.wasm.unityweb",
+      dataUrl: buildUrl + "/5f5b250bdf9f2dc12995f38615cd2d54.data.unityweb",
+      frameworkUrl: buildUrl + "/fcf93ebf9e5a6c679fe0fa7d40bc3feb.framework.js.unityweb",
+        codeUrl: buildUrl + "/0ab225296b8f3db539437c652008cbc5.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
-      companyName: "GenITeam Solutions",
-      productName: "Cargo Fever  Traffic Jam",
-      productVersion: "1.0",
+      companyName: "Geni Games",
+      productName: "Mini Satisfying Relaxing Games",
+      productVersion: "1.2",
       showBanner: unityShowBanner,
     };
 
@@ -91,7 +91,7 @@
 
       // To lower canvas resolution on mobile devices to gain some
       // performance, uncomment the following line:
-      // config.devicePixelRatio = 1;
+       config.devicePixelRatio = 1;
 
     } else {
       // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
@@ -228,6 +228,7 @@
             unityGameInstance = unityInstance;
             loadingBar.style.display = "none";
           }).catch((message) => {
+		unityShowBanner(message,'error');
             console.error(message);
           });
       };
